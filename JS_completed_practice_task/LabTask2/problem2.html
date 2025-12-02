@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Slider</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 50px;
+        }
+
+        #slider {
+            width: 600px;
+            height: 400px;
+            border: 2px solid black;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Bengali food Slider</h2>
+<img id="slider" src="roshogolla.jpg">
+
+<br>
+<button onclick="prevImage()">Previous</button>
+<button onclick="nextImage()">Next</button>
+
+<script>
+    // Array of image URLs
+    const images = [
+        "beguni.jpg",
+        "chicken_pakora.jpg",
+        "ilish.jpg",
+        "khashi_rezala.jpg"
+    ];
+
+    let currentIndex = 0;
+    const slider = document.getElementById('slider');
+
+    function showImage(index) {
+        slider.src = images[index];
+    }
+
+    function nextImage() {
+        currentIndex = (currentIndex + 1) % images.length;
+        showImage(currentIndex);
+    }
+
+    function prevImage() {
+        currentIndex = (currentIndex - 1 + images.length) % images.length;
+        showImage(currentIndex);
+    }
+
+    // Automatic slideshow every 3 seconds
+    setInterval(nextImage, 3000);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dark/Light Mode Toggle</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        header, footer {
+            padding: 20px;
+            text-align: center;
+        }
+
+        header {
+            border-bottom: 2px solid black;
+        }
+
+        footer {
+            border-top: 2px solid black;
+        }
+
+        .content {
+            padding: 50px;
+            text-align: center;
+        }
+
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+<header id="header">
+    <h1>My Portfolio</h1>
+</header>
+
+<div class="content" id="content">
+    <p>Welcome to my portfolio website. Explore my projects and experience.</p>
+    <button id="modeToggle">Switch to Dark Mode</button>
+</div>
+
+<footer id="footer">
+    <p>2025 My Portfolio</p>
+</footer>
+
+<script>
+    let darkMode = false;
+
+    const header = document.getElementById('header');
+    const content = document.getElementById('content');
+    const footer = document.getElementById('footer');
+    const button = document.getElementById('modeToggle');
+
+    function toggleMode() {
+        darkMode = !darkMode;
+
+        if(darkMode) {
+            document.body.style.backgroundColor = "black";
+            document.body.style.color = "white";
+
+            header.style.backgroundColor = "dimgray";
+            header.style.borderBottom = "2px solid white";
+
+            content.style.backgroundColor = "dimgray";
+            content.style.border = "2px solid white";
+
+            footer.style.backgroundColor = "dimgray";
+            footer.style.borderTop = "2px solid white";
+
+            button.textContent = "Switch to Light Mode";
+        } else {
+            document.body.style.backgroundColor = "white";
+            document.body.style.color = "black";
+
+            header.style.backgroundColor = "lightgray";
+            header.style.borderBottom = "2px solid black";
+
+            content.style.backgroundColor = "white";
+            content.style.border = "2px solid black";
+
+            footer.style.backgroundColor = "lightgray";
+            footer.style.borderTop = "2px solid black";
+
+            button.textContent = "Switch to Dark Mode";
+        }
+    }
+
+    button.addEventListener('click', toggleMode);
+</script>
+
+</body>
+</html>

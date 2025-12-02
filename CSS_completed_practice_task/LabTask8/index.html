@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Overflow Handling Box</title>
+    <style>
+        .box {
+            width: 300px;
+            height: 200px;
+            border: 2px solid black;
+            padding: 10px;
+            margin-bottom: 30px;
+        }
+
+        .visible-box {
+            overflow: visible;
+            background-color: #f9c2ff;
+        }
+
+        .hidden-box {
+            overflow: hidden;
+            background-color: #c2f0fc;
+        }
+
+        .scroll-box {
+            overflow: scroll;
+            background-color: #d4f5d4;
+        }
+
+        .auto-box {
+            overflow: auto;
+            background-color: #ffe4b5;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Overflow Handling Examples</h2>
+
+<div class="box visible-box">
+    <strong>Overflow: visible</strong>
+    <p>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.</p>
+    <p>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.</p>
+</div>
+
+<div class="box hidden-box">
+    <strong>Overflow: hidden</strong>
+    <p>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.</p>
+    <p>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.</p>
+</div>
+
+<div class="box scroll-box">
+    <strong>Overflow: scroll</strong>
+    <p>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.</p>
+    <p>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.</p>
+</div>
+
+<div class="box auto-box">
+    <strong>Overflow: auto</strong>
+    <p>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.</p>
+    <p>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.</p>
+</div>
+
+</body>
+</html>

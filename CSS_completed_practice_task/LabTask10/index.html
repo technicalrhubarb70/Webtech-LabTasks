@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Layered Elements Using Z-index</title>
+    <style>
+        .box {
+            position: absolute;
+            width: 200px;
+            height: 150px;
+            color: white;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid black;
+        }
+
+        .red-box {
+            background-color: red;
+            top: 50px;
+            left: 50px;
+            z-index: 1;
+        }
+
+        .blue-box {
+            background-color: blue;
+            top: 100px;
+            left: 100px;
+            z-index: 2;
+        }
+
+        .green-box {
+            background-color: green;
+            top: 150px;
+            left: 150px;
+            z-index: 3;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box red-box">Box 1</div>
+<div class="box blue-box">Box 2</div>
+<div class="box green-box">Box 3</div>
+
+</body>
+</html>

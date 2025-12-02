@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Style Manipulation</title>
+    <style>
+        body {
+            font-family: "Times New Roman", Times, serif;
+            padding: 30px;
+        }
+
+        p {
+            padding: 15px;
+            border: 2px solid black;
+            width: 60%;
+        }
+
+        button {
+            margin: 10px 5px;
+            padding: 10px 15px;
+            font-family: "Times New Roman", Times, serif;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Dynamic Style Control Panel</h2>
+
+<p id="sampleText">This is a sample paragraph. You can change its style using the buttons below.</p>
+
+<button onclick="changeBackground()">Change Background Color</button>
+<button onclick="increaseFont()">Increase Font Size</button>
+<button onclick="centerText()">Center Text</button>
+<button onclick="resetStyle()">Reset Style</button>
+
+<script>
+    let fontSize = 16;
+
+    function changeBackground() {
+        const paragraph = document.getElementById('sampleText');
+        paragraph.style.backgroundColor = paragraph.style.backgroundColor === "lightblue" ? "lightgreen" : "lightblue";
+    }
+
+    function increaseFont() {
+        const paragraph = document.getElementById('sampleText');
+        fontSize += 2;
+        paragraph.style.fontSize = fontSize + "px";
+    }
+
+    function centerText() {
+        const paragraph = document.getElementById('sampleText');
+        paragraph.style.textAlign = "center";
+    }
+
+    function resetStyle() {
+        const paragraph = document.getElementById('sampleText');
+        paragraph.style.backgroundColor = "white";
+        paragraph.style.fontSize = "16px";
+        paragraph.style.textAlign = "left";
+        fontSize = 16;
+    }
+</script>
+
+</body>
+</html>

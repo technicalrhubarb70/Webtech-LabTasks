@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Editable Student Table</title>
+    <style>
+        body {
+            font-family: "Times New Roman", Times, serif;
+            padding: 20px;
+        }
+
+        table {
+            width: 80%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 10px;
+            text-align: center;
+        }
+
+        input {
+            padding: 5px;
+            margin-right: 10px;
+            font-family: "Times New Roman", Times, serif;
+        }
+
+        button {
+            padding: 5px 10px;
+            cursor: pointer;
+            font-family: "Times New Roman", Times, serif;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Student Management System</h2>
+
+<input type="text" id="name" placeholder="Name">
+<input type="text" id="roll" placeholder="Roll">
+<input type="text" id="dept" placeholder="Department">
+<button onclick="addStudent()">Add Student</button>
+
+<table id="studentTable">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Roll</th>
+            <th>Department</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+    </tbody>
+</table>
+
+<script>
+    function addStudent() {
+        const name = document.getElementById('name').value.trim();
+        const roll = document.getElementById('roll').value.trim();
+        const dept = document.getElementById('dept').value.trim();
+
+        if (name === "" || roll === "" || dept === "") {
+            alert("Please fill all fields!");
+            return;
+        }
+
+        const table = document.getElementById('studentTable').getElementsByTagName('tbody')[0];
+        const row = table.insertRow();
+
+        const cell1 = row.insertCell(0);
+        const cell2 = row.insertCell(1);
+        const cell3 = row.insertCell(2);
+        const cell4 = row.insertCell(3);
+
+        cell1.textContent = name;
+        cell2.textContent = roll;
+        cell3.textContent = dept;
+
+        const deleteBtn = document.createElement('button');
+        deleteBtn.textContent = "Delete";
+        deleteBtn.onclick = function() {
+            table.deleteRow(row.rowIndex - 1);
+        };
+        cell4.appendChild(deleteBtn);
+
+        document.getElementById('name').value = "

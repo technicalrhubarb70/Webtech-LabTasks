@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dynamic Form Field Display</title>
+    <style>
+        body {
+            font-family: "Times New Roman", Times, serif;
+            padding: 30px;
+        }
+
+        label, select, input {
+            display: block;
+            margin: 10px 0;
+            font-family: "Times New Roman", Times, serif;
+            padding: 5px;
+        }
+
+        input {
+            width: 300px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Smart Registration Form</h2>
+
+<label for="userType">Select User Type:</label>
+<select id="userType" onchange="showFields()">
+    <option value="">--Select--</option>
+    <option value="Student">Student</option>
+    <option value="Teacher">Teacher</option>
+</select>
+
+<div id="rollDiv" style="display:none;">
+    <label for="roll">Roll Number:</label>
+    <input type="text" id="roll" placeholder="Enter Roll Number">
+</div>
+
+<div id="deptDiv" style="display:none;">
+    <label for="dept">Department:</label>
+    <input type="text" id="dept" placeholder="Enter Department">
+</div>
+
+<script>
+    function showFields() {
+        const userType = document.getElementById('userType').value;
+        const rollDiv = document.getElementById('rollDiv');
+        const deptDiv = document.getElementById('deptDiv');
+
+        if(userType === "Student") {
+            rollDiv.style.display = "block";
+            deptDiv.style.display = "none";
+        } else if(userType === "Teacher") {
+            rollDiv.style.display = "none";
+            deptDiv.style.display = "block";
+        } else {
+            rollDiv.style.display = "none";
+            deptDiv.style.display = "none";
+        }
+    }
+</script>
+
+</body>
+</html>

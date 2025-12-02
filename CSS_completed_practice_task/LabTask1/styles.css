@@ -1,0 +1,36 @@
+/* style.css */
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: rgb(95, 29, 29);
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+header, footer {
+    background-color: rgb(2, 2, 69);
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.profile-box {
+    width: 50%;
+    margin: auto;
+    background-color: rgb(236, 201, 7);
+    padding: 20px;
+    border: 2px solid black;
+    border-radius: 10px;
+}
+
+.profile-img {
+    width: 150px;
+    height: 150px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+}
+
+.bio {
+    margin-top: 15px;
+    font-size: 1.1em;
+}

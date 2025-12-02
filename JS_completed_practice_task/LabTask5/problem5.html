@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Text Analyzer</title>
+    <style>
+        body {
+            font-family: "Times New Roman", Times, serif;
+            padding: 20px;
+        }
+
+        textarea {
+            width: 80%;
+            height: 150px;
+            padding: 10px;
+            font-family: "Times New Roman", Times, serif;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin-top: 10px;
+            font-family: "Times New Roman", Times, serif;
+            cursor: pointer;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border: 2px solid black;
+            width: 80%;
+            background-color: lightyellow;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Text Analyzer Tool</h2>
+
+<textarea id="inputText" placeholder="Paste your text here..."></textarea><br>
+<button onclick="analyzeText()">Analyze Text</button>
+
+<div class="result" id="result"></div>
+
+<script>
+    function analyzeText() {
+        const text = document.getElementById('inputText').value.trim();
+        const resultDiv = document.getElementById('result');
+
+        if(text === "") {
+            resultDiv.innerHTML = "Please enter some text to analyze.";
+            return;
+        }
+
+        const charCount = text.length;
+        const words = text.split(/\s+/).filter(word => word.length > 0);
+        const wordCount = words.length;
+        const reversedText = text.split("").reverse().join("");
+
+        resultDiv.innerHTML = 
+            "<strong>Character Count:</strong> " + charCount + "<br>" +
+            "<strong>Word Count:</strong> " + wordCount + "<br>" +
+            "<strong>Reversed Text:</strong> " + reversedText;
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Interactive Portfolio</title>
+    <style>
+        body {
+            font-family: "Times New Roman", Times, serif;
+            margin: 0;
+            padding: 0;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        header {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 2px solid black;
+            background-color: rgb(208, 163, 15);
+        }
+
+        header button {
+            padding: 8px 15px;
+            margin-left: 20px;
+            cursor: pointer;
+            font-family: "Times New Roman", Times, serif;
+        }
+
+        nav {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+            color: black;
+            cursor: pointer;
+        }
+
+        nav a:hover {
+            color: rgb(1, 1, 52);
+        }
+
+        section {
+            display: none;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .active {
+            display: block;
+        }
+
+        .contact input, .contact textarea {
+            display: block;
+            margin: 10px auto;
+            padding: 8px;
+            width: 300px;
+            font-family: "Times New Roman", Times, serif;
+        }
+
+        .contact button {
+            padding: 8px 15px;
+            cursor: pointer;
+            font-family: "Times New Roman", Times, serif;
+        }
+
+        .error {
+            color: red;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        #greeting {
+            font-size: 22px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Ayesha's portfolio</h1>
+    <button id="modeToggle">Switch to Dark Mode</button>
+</header>
+
+<nav>
+    <a onclick="showSection('about')">About Me</a>
+    <a onclick="showSection('projects')">My Projects</a>
+    <a onclick="showSection('contact')">Contact</a>
+</nav>
+
+<section id="about" class="active">
+    <div id="greeting"></div>
+    <p>Hello there! I'm a passionate web developer who loves building interactive and user-friendly websites. This portfolio is a little window into my work and experience.</p>
+</section>
+
+<section id="projects">
+    <h2>Projects I've Built</h2>
+    <p><strong>Portfolio Website:</strong></p>
+    <p><strong>Image Slider:</strong></p>
+    <p><strong>Interactive Form:</strong> Smart registration forms with dynamic fields and validation.</p>
+</section>
+
+<section id="contact" class="contact">
+    <h2>Get in Touch</h2>
+    
+    <form id="contactForm" onsubmit="return validateForm()">
+        <input type="text" id="name" placeholder="Your Name">
+        <div id="nameError" class="error"></div>
+
+        <input type="email" id="email" placeholder="Your Email">
+        <div id="emailError" class="error"></div>
+
+        <textarea id="message" placeholder="Your Message"></textarea>
+        <div id="messageError" class="error"></div>
+
+        <button type="submit">Send Message</button>
+    </form>
+</section>
+
+<script>
+    let darkMode = false;
+
+    const modeBtn = document.getElementById('modeToggle');
+
+    modeBtn.onclick = function() {
+        darkMode = !darkMode;
+
+        if(darkMode) {
+            document.body.style.backgroundColor = "black";
+            document.body.style.color = "white";
+            modeBtn.textContent = "Switch to Light Mode";
+        } else {
+            document.body.style.backgroundColor = "white";
+            document.body.style.color = "black";
+            modeBtn.textContent = "Switch to Dark Mode";
+        }
+    };
+
+    function showSection(sectionId) {
+        const sections = document.querySelectorAll('section');
+        sections.forEach(sec => sec.classList.remove('active'));
+        document.getElementById(sectionId).classList.add('active');
+    }
+
+    function updateGreeting() {
+        const now = new Date();
+        const hour = now.getHours();
+        const greeting = document.getElementById('greeting');
+        if(hour < 12) greeting.textContent = "Good Morning";
+        else if(hour < 18) greeting.textContent = "Good Afternoon";
+        else greeting.textContent = "Good Evening";
+    }
+
+    updateGreeting();
+    setInterval(updateGreeting, 60000);
+
+    function validateForm() {
+        let valid = true;
+
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const message = document.getElementById('message').value.trim();
+
+        document.getElementById('nameError').textContent = "";
+        document.getElementById('emailError').textContent = "";
+        document.getElementById('messageError').textContent = "";
+
+        if(name === "") {
+            document.getElementById('nameError').textContent = "Please enter your name.";
+            valid = false;
+        }
+
+        const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+        if(!emailPattern.test(email)) {
+            document.getElementById('emailError').textContent = "Please enter a valid email.";
+            valid = false;
+        }
+
+        if(message.length < 10) {
+            document.getElementById('messageError').textContent = "Your message must be at least 10 characters long.";
+            valid = false;
+        }
+
+        if(valid) alert("Thank you for your message. I'll get back to you soon.");
+
+        return valid;
+    }
+</script>
+
+</body>
+</html>
