@@ -1,8 +1,8 @@
-<?<php>
+<?php
+$amount = 2000;
+$vat = $amount * 0.15;
 
-$amount = 1000
-$tax = 15/100 * $amount
-
-echo Amount with value added tax = $tax
-
+echo "Original Amount: $amount <br>";
+echo "VAT (15%): $vat <br>";
+echo "Total Amount: " . ($amount + $vat);
 ?>
